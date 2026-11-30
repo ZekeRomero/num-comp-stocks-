@@ -98,6 +98,9 @@ Headline numbers for true σ = 0.3. "Scored" counts every contract that is not `
 
 ![Error heatmaps, otm scheme, σ = 0.3](results/figures/error_otm_sigma0.3.png)
 
+# Why we see Newton Fail?
+Newton looks at how steep the price changes with volatility at our current guess, then jump to where that slope says the answer is. For options that have a strike far away, the price barely changes when you change the volatility, so that slope is basically flat as its dividing by an almost zero slope gives a massive jump. Thats why we built a hybrid.
+
 What they show:
 - **Textbook Newton is the only method that fails on solvable contracts.** Its failures
   sit far from the strike and close to expiry, where vega is tiny and a Newton step
