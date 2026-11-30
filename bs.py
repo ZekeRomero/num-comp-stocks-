@@ -1,8 +1,5 @@
-"""Black-Scholes pricer (European, continuous dividend yield q).
+#Black-Scholes pricer 
 
-Uses scipy.special.ndtr for the normal CDF, which keeps accuracy in the tails
-better than 0.5*(1+erf(x/sqrt(2))).
-"""
 import math
 from scipy.special import ndtr
 
@@ -14,14 +11,13 @@ def _npdf(x):
 
 
 def intrinsic(flag, S, K, T, r, q=0.0):
-    """Discounted forward intrinsic value: the sigma -> 0 limit of the price."""
+    #Discounted forward intrinsic value: the sigma -> 0 limit of the price
     fwd_diff = S * math.exp(-q * T) - K * math.exp(-r * T)
     return max(fwd_diff, 0.0) if flag == "c" else max(-fwd_diff, 0.0)
 
 
 def price(flag, S, K, T, r, sigma, q=0.0):
-    """Black-Scholes price. flag is 'c' or 'p'. sigma <= 0 returns the sigma -> 0 limit,
-    so solvers that step to a negative sigma get a finite value instead of a crash."""
+    
     if sigma <= 0.0:
         return intrinsic(flag, S, K, T, r, q)
     sd = sigma * math.sqrt(T)
@@ -34,7 +30,7 @@ def price(flag, S, K, T, r, sigma, q=0.0):
 
 
 def vega(S, K, T, r, sigma, q=0.0):
-    """dPrice/dsigma (same for calls and puts)."""
+    
     if sigma <= 0.0:
         return 0.0
     sd = sigma * math.sqrt(T)
