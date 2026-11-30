@@ -13,7 +13,7 @@ contracts with a known σ, price them, and ask each method to recover σ: SciPy'
 bisection, Newton, Brent and Ridders, our own Newton/bisection hybrid, and Jäckel's
 "Let's Be Rational" (via py_vollib) as the state-of-the-art reference. For every
 contract we record the error, the number of price evaluations and whether the method
-failed, and we label each contract by how well-posed it is in float64, so a failure
+failed, and we label each contract by how well posed it is in float64, so a failure
 can be blamed on the method or on the problem. The results show that textbook Newton
 is the only method that fails on solvable contracts, that a simple safeguard (our
 hybrid) fixes every one of those failures while staying the cheapest general-purpose
@@ -22,7 +22,7 @@ the root finders.
 
 ## How it works and how to run it
 
-The pipeline runs in four steps:
+The pipeline runs in 4 steps:
 
 1. **Build the test grid** (`grid.py`). For each true σ in {0.1, 0.3, 0.6}, 11 expiries
    from 1 to 730 days and 41 strikes with log-moneyness ln(K/F) from -1 to 1, price the
