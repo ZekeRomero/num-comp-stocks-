@@ -1,12 +1,4 @@
-"""Heatmaps of error and evaluation count per method, over log-moneyness x expiry.
-
-One figure per (scheme, true sigma, metric). Cell colour = magnitude (one blue ramp,
-light = small). Cells where the method failed on a contract that has volatility
-information are drawn hatched (red when the contract is well-posed, orange when
-it is ill-posed, see grid.py); contracts with no information in float64 are
-light gray. Both are named in the legend so colour never carries meaning alone.
-
-Usage: python plots.py [--results results]
+"""Heatmaps of error and evaluation count per method, over log-moneyness x expiry
 """
 import argparse
 from pathlib import Path
