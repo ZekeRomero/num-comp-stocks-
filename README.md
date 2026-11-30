@@ -1,6 +1,6 @@
 # Root finders for Black-Scholes implied volatility
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ZekeRomero/Stocks-Num-Comp/blob/main/reproduce.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ZekeRomero/num-comp-stocks-/blob/main/reproduce.ipynb)
 
 ## Overview
 
