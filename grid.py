@@ -1,4 +1,4 @@
-"""Grid of test contracts with a known ("true") volatility.
+"""Grid of test contracts with a known (T) volatility.
 
 GUESS: the axes and ranges below are a first pick, not something the proposal fixes.
   - spot S = 100, r = 3%, q = 0 (py_vollib's Black-Scholes IV assumes q = 0)
@@ -33,27 +33,23 @@ class Contract:
     q: float
     sigma_true: float
     log_moneyness: float
-    price: float     # price at sigma_true: this is the solvers' target
-    time_value: float  # price minus the sigma->0 limit; 0 means no vol information left
-    vega: float
-    cond: float      # relative condition number of sigma w.r.t. price: price / (sigma * vega)
-    attainable_err: float  # vol error caused by rounding the price to float64: eps * price / vega
-    posedness: str   # 'well_posed', 'ill_posed' or 'no_info' (see classify_contract)
+    price: float     
+    time_value: float  
+    cond: float      
+    attainable_err: float  
+    posedness: str   
 
     def as_dict(self):
         return asdict(self)
 
 
 EPS = np.finfo(float).eps
-# GUESS: a contract is "ill_posed" when price rounding alone moves sigma by more than
-# 1e-8, i.e. 100x below the 1e-6 pass mark used in run_benchmark.py.
+
 WELL_POSED_MAX_ATTAINABLE = 1e-8
 
 
 def classify_contract(time_value, attainable_err):
-    """no_info: the price carries no volatility information in float64 (time value is 0,
-    e.g. a deep out-of-the-money price that underflowed or a deep in-the-money price that
-    equals intrinsic). ill_posed: information is there but tiny price errors swamp it."""
+    #no_info: the price carries no volatility information in float64. ill_posed: information is there but tiny price errors swamp it
     if not time_value > 0:
         return "no_info"
     if not attainable_err <= WELL_POSED_MAX_ATTAINABLE:
