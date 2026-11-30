@@ -1,8 +1,4 @@
-"""Check our Black-Scholes prices and vegas against QuantLib on the full test grid.
-
-QuantLib setup: evaluation date fixed, maturity = eval date + days, Actual/365 Fixed,
-flat continuously compounded r and q, AnalyticEuropeanEngine. Because grid T is
-days/365, both sides use exactly the same T.
+"""Check our Black-Scholes prices and vegas against QuantLib on the full test grid
 """
 import sys
 
