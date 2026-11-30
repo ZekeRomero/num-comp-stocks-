@@ -11,9 +11,7 @@ contract that carries volatility information (well-posed and ill-posed); no_info
 contracts are excluded because no method can solve them. The split by posedness is
 kept to explain failures with conditioning.
 
-GUESS: ACC_TOL = 1e-6 absolute vol error (0.0001 vol points) as the pass mark.
-
-Usage: python run_benchmark.py [--scheme call|otm] [--out results/]
+GUESS: ACC_TOL = 1e-6 absolute vol error as the pass mark.
 """
 import argparse
 import math
