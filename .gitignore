@@ -2,6 +2,5 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# Regenerated in seconds by run_benchmark.py / check_quantlib.py / reproduce.ipynb
 results/*/results.csv
 results/quantlib_check.csv
