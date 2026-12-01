@@ -1,4 +1,4 @@
-"""Check our Black-Scholes prices and vegas against QuantLib's AnalyticEuropeanEngine on every option.
+"""Check our Black-Scholes prices and vegas against QuantLib's AnalyticEuropeanEngine on every option
 
 Usage: python check_quantlib.py
 """
