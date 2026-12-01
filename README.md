@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ZekeRomero/num-comp-stocks-/blob/main/reproduce.ipynb)
 
-**Takeaway: textbook Newton fails on a quarter of our test options, always where the
+**key Takeaway: textbook Newton fails on a quarter of our test options, always where the
 price barely reacts to volatility. Our Newton/bisection hybrid solves every one of them
 and costs about as little as Newton.**
 
