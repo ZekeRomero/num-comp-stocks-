@@ -1,10 +1,4 @@
-"""Run every method on every option; write results/<scheme>/results.csv and summary.csv.
-
-Outcome per (method, option): ok (|sigma_hat - sigma_true| <= 1e-6), inaccurate (claims
-convergence, error too big), not_converged, or exception. Scores leave out no_info options,
-which no method can solve.
-
-Usage: python run_benchmark.py
+"""Run every method on every option; write results/<scheme>/results.csv and summary.csv
 """
 import math
 from pathlib import Path
