@@ -1,19 +1,9 @@
-"""Three reproducible QuantLib implied-volatility failures, using QuantLib only.
+"""Three reproducible QuantLib implied-volatility failures, using QuantLib only
 
 Each case prices a European option with a known volatility using QuantLib's blackFormula,
 then asks a QuantLib solver to recover it. The prices are tiny but positive, and plain
 bisection on the same blackFormula recovers the volatility every time.
 
-Why tiny prices are hard: the price is almost flat in sigma (vega is tiny), so a small
-absolute error in the price becomes a large error in sigma.
-
-  1. blackFormulaImpliedStdDev returns sigma = 0, with no error, for prices below about 7e-29.
-  2. VanillaOption.impliedVolatility(accuracy=1e-12) returns 0.284 instead of 0.30: the
-     AnalyticEuropeanEngine price has about 1e-15 of absolute noise here and even goes negative.
-  3. blackFormulaImpliedStdDevLiRS(accuracy=1e-12) raises "max iterations exceeded" at a
-     price of 4.4e-6, where blackFormulaImpliedStdDev solves the same input.
-
-Usage: python quantlib_repro.py
 """
 import math
 
