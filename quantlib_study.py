@@ -1,4 +1,4 @@
-"""QuantLib's three implied-volatility functions on the same options and the same 1e-6 pass mark.
+"""QuantLib's 3 implied-volatility functions on the same options and the same 1e-6 pass mark
 
 Each is called twice: with defaults (how most people call it) and with accuracy = 1e-12
 (the tolerance our own methods use).
@@ -10,8 +10,6 @@ A failure is "slightly_off" (no error, within 0.01 of the truth), "silent_wrong"
 off by 0.01 or more) or "exception". others_solve marks options that our hybrid and Let's Be
 Rational both solve, so the information is in the price and the failure is QuantLib's.
 
-Writes results/quantlib/results.csv, summary.csv and results/figures/quantlib.png.
-Usage: python quantlib_study.py   (after run_benchmark.py)
 """
 import math
 from pathlib import Path
