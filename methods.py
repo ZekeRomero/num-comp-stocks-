@@ -1,7 +1,5 @@
-"""The six root finders. Each takes a Contract and returns (sigma, converged, price_evals).
-
-Every method gets the same target and the same evaluation counter; Let's Be Rational
-(py_vollib) does not expose its count, so it reports nan.
+"""The 6 root finders
+Every method gets the same target and the same evaluation counter; Let's Be Rational (py_vollib) does not expose its count, so it reports nan.
 Settings: bracket [1e-4, 5], Newton and the hybrid start at 0.5, tolerance 1e-12, 100 iterations.
 """
 import math
@@ -50,8 +48,7 @@ def newton(c):
 def newton_bisect(c):
     """Our hybrid. Price rises with sigma, so the sign of f(x) says which side of the root x
     is on and the bracket [lo, hi] shrinks every step. Take the Newton step unless it leaves
-    the bracket or is not at least half the previous step (Numerical Recipes' rtsafe rule,
-    which catches Newton crawling down a flat tail); then bisect instead."""
+    the bracket or is not at least half the previous step then bisect instead."""
     w = Counted(c)
     lo, hi, x, dx_old = LO, HI, X0, HI - LO
     for _ in range(MAXITER):
