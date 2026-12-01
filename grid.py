@@ -34,7 +34,8 @@ class Contract:
     sigma_true: float
     log_moneyness: float
     price: float     
-    time_value: float  
+    time_value: float
+    vega: float
     cond: float      
     attainable_err: float  
     posedness: str   
