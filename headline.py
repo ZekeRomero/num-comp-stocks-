@@ -1,9 +1,8 @@
-"""The one-figure summary of the project: results/figures/headline.png.
+"""The one figure summary of the project: results/figures/headline.png
 
 Left:  each method's success rate against its cost (OTM options, all three sigmas).
 Right: Newton's success rate by vega at the true sigma, next to our hybrid's.
 
-Usage: python headline.py   (after run_benchmark.py)
 """
 from pathlib import Path
 
