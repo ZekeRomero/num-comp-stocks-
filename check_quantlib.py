@@ -1,49 +1,42 @@
-"""Check our Black-Scholes prices and vegas against QuantLib on the full test grid
-"""
-import sys
+"""Check our Black-Scholes prices and vegas against QuantLib's AnalyticEuropeanEngine on every option.
 
+Usage: python check_quantlib.py
+"""
 import QuantLib as ql
-import pandas as pd
 
 import bs
 from grid import build_grid
 
+TODAY = ql.Date(1, 12, 2026)
 
-def ql_price_vega(c, today=ql.Date(1, 12, 2026)):
-    ql.Settings.instance().evaluationDate = today
+
+def ql_price_vega(c):
+    ql.Settings.instance().evaluationDate = TODAY
     dc = ql.Actual365Fixed()
-    spot = ql.QuoteHandle(ql.SimpleQuote(c.S))
-    rts = ql.YieldTermStructureHandle(ql.FlatForward(today, c.r, dc))
-    qts = ql.YieldTermStructureHandle(ql.FlatForward(today, c.q, dc))
-    vts = ql.BlackVolTermStructureHandle(ql.BlackConstantVol(today, ql.NullCalendar(), c.sigma_true, dc))
-    proc = ql.BlackScholesMertonProcess(spot, qts, rts, vts)
-    opt = ql.EuropeanOption(
+    process = ql.BlackScholesMertonProcess(
+        ql.QuoteHandle(ql.SimpleQuote(c.S)),
+        ql.YieldTermStructureHandle(ql.FlatForward(TODAY, 0.0, dc)),
+        ql.YieldTermStructureHandle(ql.FlatForward(TODAY, c.r, dc)),
+        ql.BlackVolTermStructureHandle(ql.BlackConstantVol(TODAY, ql.NullCalendar(), c.sigma_true, dc)))
+    option = ql.EuropeanOption(
         ql.PlainVanillaPayoff(ql.Option.Call if c.flag == "c" else ql.Option.Put, c.K),
-        ql.EuropeanExercise(today + c.days))
-    opt.setPricingEngine(ql.AnalyticEuropeanEngine(proc))
-    return opt.NPV(), opt.vega()
+        ql.EuropeanExercise(TODAY + c.days))
+    option.setPricingEngine(ql.AnalyticEuropeanEngine(process))
+    return option.NPV(), option.vega()
 
 
-def main(tol_abs=1e-10):
-    rows = []
-    for scheme in ("call", "otm"):
+def main():
+    d_price = d_vega = 0.0
+    n = 0
+    for scheme in ("otm", "call"):
         for c in build_grid(scheme):
-            p_ql, v_ql = ql_price_vega(c)
-            v_ours = bs.vega(c.S, c.K, c.T, c.r, c.sigma_true, c.q)
-            rows.append(dict(scheme=scheme, id=c.id, price=c.price, price_ql=p_ql,
-                             d_price=abs(c.price - p_ql), vega=v_ours, vega_ql=v_ql,
-                             d_vega=abs(v_ours - v_ql)))
-    df = pd.DataFrame(rows)
-    df.to_csv("results/quantlib_check.csv", index=False)
-    print(f"contracts checked: {len(df)}")
-    print(f"max |price - QL price| = {df.d_price.max():.3e}")
-    print(f"max |vega  - QL vega | = {df.d_vega.max():.3e}")
-    big = df[df.price > 1e-8]
-    print(f"max relative price diff (price > 1e-8): {(big.d_price / big.price).max():.3e}")
-    ok = df.d_price.max() < tol_abs
-    print("PASS" if ok else f"FAIL: price differences above {tol_abs}")
-    return 0 if ok else 1
+            p, v = ql_price_vega(c)
+            d_price = max(d_price, abs(p - c.price))
+            d_vega = max(d_vega, abs(v - c.vega))
+            n += 1
+    print(f"{n} options: max |price - QuantLib| = {d_price:.1e}, max |vega - QuantLib| = {d_vega:.1e}")
+    return d_price < 1e-10
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    print("PASS" if main() else "FAIL")

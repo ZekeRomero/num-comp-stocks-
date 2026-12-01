@@ -1,0 +1,13 @@
+scheme,solver,scored,ok_%,slightly_off,silent_wrong,exception,fails_where_hybrid_and_LBR_succeed,of_those_price_ge_1e-8
+otm,"VanillaOption.impliedVolatility, default",1207.0,23.695111847555925,568.0,353.0,0.0,921.0,402.0
+otm,"VanillaOption.impliedVolatility, 1e-12",1207.0,67.1913835956918,43.0,353.0,0.0,396.0,0.0
+otm,"blackFormulaImpliedStdDev, default",1207.0,62.800331400165696,139.0,310.0,0.0,449.0,84.0
+otm,"blackFormulaImpliedStdDev, 1e-12",1207.0,74.31648715824359,0.0,310.0,0.0,310.0,0.0
+otm,"blackFormulaImpliedStdDevLiRS, default",1207.0,57.33222866611434,91.0,189.0,235.0,515.0,45.0
+otm,"blackFormulaImpliedStdDevLiRS, 1e-12",1207.0,60.48053024026512,27.0,189.0,261.0,477.0,25.0
+call,"VanillaOption.impliedVolatility, default",997.0,28.58575727181545,555.0,157.0,0.0,679.0,423.0
+call,"VanillaOption.impliedVolatility, 1e-12",997.0,80.64192577733199,37.0,156.0,0.0,163.0,2.0
+call,"blackFormulaImpliedStdDev, default",997.0,71.81544633901706,123.0,158.0,0.0,248.0,94.0
+call,"blackFormulaImpliedStdDev, 1e-12",997.0,80.94282848545636,32.0,158.0,0.0,157.0,3.0
+call,"blackFormulaImpliedStdDevLiRS, default",997.0,69.5085255767302,90.0,5.0,209.0,272.0,51.0
+call,"blackFormulaImpliedStdDevLiRS, 1e-12",997.0,72.8184553660983,31.0,5.0,235.0,239.0,30.0

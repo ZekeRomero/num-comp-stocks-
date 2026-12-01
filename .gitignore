@@ -1,6 +1,3 @@
 __pycache__/
-*.pyc
 .ipynb_checkpoints/
-
 results/*/results.csv
-results/quantlib_check.csv

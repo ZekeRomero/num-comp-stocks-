@@ -1,14 +1,10 @@
 """The one-figure summary of the project: results/figures/headline.png.
 
-Left:  how reliable each method is against how much work it does (OTM scheme, all
-       three true volatilities, every contract that carries volatility information).
-Right: why textbook Newton fails. Contracts are grouped by vega at the true sigma
-       (how much the price moves when sigma moves); Newton's success rate collapses
-       exactly where vega is tiny, while our hybrid stays at 100%.
+Left:  each method's success rate against its cost (OTM options, all three sigmas).
+Right: Newton's success rate by vega at the true sigma, next to our hybrid's.
 
-Usage: python headline.py [--results results]   (run run_benchmark.py --scheme otm first)
+Usage: python headline.py   (after run_benchmark.py)
 """
-import argparse
 from pathlib import Path
 
 import matplotlib
@@ -29,13 +25,13 @@ plt.rcParams.update({"font.size": 10, "axes.edgecolor": INK_MUTED, "axes.labelco
                      "axes.spines.top": False, "axes.spines.right": False})
 
 
-def load(results="results", scheme="otm"):
-    df = pd.read_csv(Path(results) / scheme / "results.csv")
+def load(scheme="otm"):
+    df = pd.read_csv(Path("results") / scheme / "results.csv")
     return df[df.posedness != "no_info"]
 
 
 def reliability_and_cost(df):
-    """Per method: % of contracts solved and median price evaluations when solved."""
+    """Per method: % solved and median price evaluations when solved."""
     g = df.groupby("method")
     return pd.DataFrame({
         "solved_%": 100 * g.outcome.apply(lambda o: (o == "ok").mean()),
@@ -109,14 +105,7 @@ def plot(df, out):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--results", default="results")
-    a = ap.parse_args()
-    df = load(a.results)
-    path, rc, sv = plot(df, Path(a.results) / "figures" / "headline.png")
-    print(rc.round(1).to_string())
-    print(sv.round(1).to_string())
-    print(path)
+    print(plot(load(), Path("results") / "figures" / "headline.png")[0])
 
 
 if __name__ == "__main__":

@@ -4,4 +4,3 @@ pandas==3.0.5
 py-vollib==1.0.12
 QuantLib==1.44
 scipy==1.18.1
-vollib==1.0.11

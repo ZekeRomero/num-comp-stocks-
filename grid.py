@@ -1,83 +1,62 @@
-"""Grid of test contracts with a known (T) volatility.
+"""The test options: every combination of true sigma, expiry and strike, with a known answer.
 
-GUESS: the axes and ranges below are a first pick, not something the proposal fixes.
-  - spot S = 100, r = 3%, q = 0 (py_vollib's Black-Scholes IV assumes q = 0)
-  - log-moneyness k = ln(K / F), F = S*exp((r-q)T), 41 points in [-1, 1]
-  - time to expiry in whole days (so QuantLib's Actual/365 dates match T exactly)
-  - true vols 10%, 30%, 60%
-  - option type: calls everywhere by default ("call" scheme), or the out-of-the-money
-    option at each strike ("otm" scheme: puts below the forward, calls above).
+scheme "call": a call at every strike. scheme "otm": the out-of-the-money option at every
+strike (a put below the forward, a call above).
+
+Each option is tagged by how much volatility information its float64 price carries:
+  no_info     the price has no time value left, so no method can recover sigma (not scored)
+  ill_posed   rounding the price to float64 alone moves sigma by more than 1e-8
+  well_posed  everything else
 """
 import math
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 
 import numpy as np
 
 import bs
 
-S0, RATE, DIV = 100.0, 0.03, 0.0
-LOG_MONEYNESS = np.round(np.linspace(-1.0, 1.0, 41), 10)
-DAYS = [1, 2, 5, 7, 14, 30, 60, 91, 182, 365, 730]
+S, R = 100.0, 0.03
 SIGMAS = [0.10, 0.30, 0.60]
+DAYS = [1, 2, 5, 7, 14, 30, 60, 91, 182, 365, 730]
+LOG_MONEYNESS = np.round(np.linspace(-1.0, 1.0, 41), 10)  # ln(K / F)
+EPS = np.finfo(float).eps
 
 
 @dataclass
 class Contract:
     id: int
-    flag: str        # 'c' or 'p'
-    S: float
+    flag: str
     K: float
     days: int
     T: float
-    r: float
-    q: float
     sigma_true: float
     log_moneyness: float
-    price: float     
-    time_value: float
+    price: float
     vega: float
-    cond: float      
-    attainable_err: float  
-    posedness: str   
-
-    def as_dict(self):
-        return asdict(self)
+    posedness: str
+    S: float = S
+    r: float = R
 
 
-EPS = np.finfo(float).eps
-
-WELL_POSED_MAX_ATTAINABLE = 1e-8
-
-
-def classify_contract(time_value, attainable_err):
-    #no_info: the price carries no volatility information in float64. ill_posed: information is there but tiny price errors swamp it
+def posedness(price, time_value, vega):
     if not time_value > 0:
         return "no_info"
-    if not attainable_err <= WELL_POSED_MAX_ATTAINABLE:
-        return "ill_posed"
-    return "well_posed"
+    attainable_err = EPS * max(price, EPS) / vega if vega > 0 else math.inf
+    return "well_posed" if attainable_err <= 1e-8 else "ill_posed"
 
 
-def build_grid(scheme="call", sigmas=SIGMAS, log_moneyness=LOG_MONEYNESS, days=DAYS):
+def build_grid(scheme):
     contracts = []
-    for sigma in sigmas:
-        for d in days:
-            T = d / 365.0
-            F = S0 * math.exp((RATE - DIV) * T)
-            for k in log_moneyness:
+    for sigma in SIGMAS:
+        for days in DAYS:
+            T = days / 365.0
+            F = S * math.exp(R * T)
+            for k in LOG_MONEYNESS:
                 K = F * math.exp(k)
-                if scheme == "call":
-                    flag = "c"
-                elif scheme == "otm":
-                    flag = "c" if k >= 0 else "p"
-                else:
-                    raise ValueError(f"unknown scheme {scheme!r}")
-                p = bs.price(flag, S0, K, T, RATE, sigma, DIV)
-                v = bs.vega(S0, K, T, RATE, sigma, DIV)
-                tv = p - bs.intrinsic(flag, S0, K, T, RATE, DIV)
-                cond = p / (sigma * v) if v > 0 else math.inf
-                att = EPS * max(p, EPS) / v if v > 0 else math.inf
-                contracts.append(Contract(len(contracts), flag, S0, K, d, T, RATE, DIV,
-                                          sigma, float(k), p, tv, v, cond, att,
-                                          classify_contract(tv, att)))
+                flag = "c" if scheme == "call" or k >= 0 else "p"
+                p = bs.price(flag, S, K, T, R, sigma)
+                v = bs.vega(S, K, T, R, sigma)
+                tv = p - bs.intrinsic(flag, S, K, T, R)
+                contracts.append(Contract(len(contracts), flag, K, days, T, sigma, float(k),
+                                          p, v, posedness(p, tv, v)))
     return contracts
