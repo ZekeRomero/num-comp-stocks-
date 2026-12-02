@@ -1,8 +1,7 @@
-"""The one figure summary of the project: results/figures/headline.png
-
+"""
+HL Summary of Results 
 Left:  each method's success rate against its cost (OTM options, all three sigmas).
 Right: Newton's success rate by vega at the true sigma, next to our hybrid's.
-
 """
 from pathlib import Path
 
@@ -30,7 +29,7 @@ def load(scheme="otm"):
 
 
 def reliability_and_cost(df):
-    """Per method: % solved and median price evaluations when solved."""
+    #Per method: % solved and median price evaluations when solved
     g = df.groupby("method")
     return pd.DataFrame({
         "solved_%": 100 * g.outcome.apply(lambda o: (o == "ok").mean()),
@@ -41,7 +40,7 @@ def reliability_and_cost(df):
 
 
 def success_by_vega(df, methods=("newton", "newton_bisect")):
-    """% solved per vega band, for the given methods."""
+   #% solved per vega band, for the given methods
     d = df[df.method.isin(methods)].copy()
     d["vega band"] = pd.cut(d.vega, VEGA_BINS, labels=VEGA_NAMES, right=False)
     t = d.pivot_table(index="vega band", columns="method", values="outcome", observed=False,
