@@ -1,12 +1,12 @@
 """The test options: every combination of true sigma, expiry and strike, with a known answer
 
-scheme "call": a call at every strike.
-scheme "otm": the out-of-the-money option at every strike (a put below the forward, a call above).
+scheme "call": a call at every strike
+scheme "otm": the out-of-the-money option at every strike (a put below the forward, a call above)
 
 Each option is tagged by how much volatility information its float64 price carries:
-  no_info     the price has no time value left, so no method can recover sigma (not scored)
-  ill_posed   rounding the price to float64 alone moves sigma by more than 1e-8
-  well_posed  everything else
+  no_info-the price has no time value left, so no method can recover sigma (not scored)
+  ill_posed-rounding the price to float64 alone moves sigma by more than 1e-8
+  well_posed-everything else
 """
 import math
 from dataclasses import dataclass
